@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
   <title>Private preview</title>
   <style>
     :root { background: #faf8f1; color: #22251f; font: 100%/1.6 system-ui, sans-serif; }
@@ -22,6 +22,13 @@
     #status { min-block-size: 1.6em; }
     .toolbar { display: flex; justify-content: end; padding: .5rem 1rem; border-block-end: 1px solid #767b70; }
     iframe { display: block; inline-size: 100%; block-size: calc(100dvh - 4rem); border: 0; }
+    #releases { max-inline-size: 64rem; margin-inline: auto; padding: clamp(1rem, 5vw, 3rem); }
+    #releases h1 { margin-block-end: 1rem; }
+    .filters, .downloads { display: flex; flex-wrap: wrap; gap: .7rem; }
+    select { min-block-size: 2.75rem; max-inline-size: 100%; font: inherit; }
+    .edition { padding-block: 1rem; border-block-start: 1px solid #767b70; }
+    .edition h3, .edition p { margin-block: 0 .5rem; overflow-wrap: anywhere; }
+    #download-status { min-block-size: 1.6em; }
   </style>
 </head>
 <body>
@@ -37,9 +44,18 @@
   </main>
   <main id="preview" hidden>
     <div class="toolbar"><button type="button" id="lock">Lock preview</button></div>
-    <iframe id="catalog" title="Library catalog" sandbox referrerpolicy="no-referrer"></iframe>
+    <iframe id="catalog" title="Library catalog" sandbox referrerpolicy="no-referrer" hidden></iframe>
+    <section id="releases" hidden>
+      <h1>Library</h1>
+      <div class="filters">
+        <label>Language <select id="release-language"></select></label>
+        <label>Stage <select id="release-stage"></select></label>
+      </div>
+      <p id="download-status" role="status"></p>
+      <div id="book-list"></div>
+    </section>
   </main>
-  <script id="encrypted-catalog" type="application/json">{"salt":"1XAsDW60gm4DyJdkHXSWJg==","iv":"mXuXz3Z33N0k8KFc","iterations":600000,"ciphertext":"3CNYOF5/2AQF3uB9uUQntSHzhjamdCPTRU8MTjb2pxYuSZsu5XCTa7hQgSt9zZr5o8SI2lNYw17/hXqxta7/auDBhpZKRioNSFqMnEA6/V2tN11qAZNNRHO76g7DuMhb1QUGjVrhk5oPBmTgId0k9GRjLepbpcqJeI/ixEPgZEazcuKRJMv+deuf8jI8z7aftIogWn0+tr9kgKGqNZfeovtTborXlOWnjNOiySi4UFyzeSlaroEOPsD7+hYwoRQaK/Y3ffd5RjBVd3xuB9F0rmPQm/988l1Y3JvszWHXIGcAzZW5j2izx5/qplhN9/UiYHg80fArYxfPC/qjlEAzCi9folps3GzQJL9RIOvV19HN4IZBJSPIdCn7jDsiF/NrblzSYVIkc/az+MTVdrYbUBVW4rrptN04VEA+m5Zcgsfbz/SuLCt9RTls9PBQ7RONxaaLJX74MiNg2Er2ONjXP6QU4Mjb0/IQgejpV9CrFk3edUb/Eow41C6qETqzXe5MHgoi7aH0k4VGJCEVnW7SxVwnmlFrEpjWxaxN8Y1s0WbOQlQeKAJqTUVbfjHGOZ9OrZCYIEsFVA/Z03MVT8dADFhXiDlH5QFT8UmfuPueZH70L+E8z5mhZvE98rwD3yUWWL34K/x2/w8mDv4GihZ31c8rgKwX0cSW9CofdLhbmKvRTNRbseNTNZloCr6FXUdwoZwCbOEubEyBu6vUI5gzKZWj+YS6rvKmMcEZIKAUbg6nW0QWyGYSn+Q3M3hgGY8EA8O+zXaZYlqEUYwKDtLcupTxZ9Xbcifq98qD4zHhcyxIidwBNzTGjvHg1EtJQYmW9GVS8GrIjVWcCjQMOATOIDpREMkXdouQ02fmcFcLPQLcbRdw/PQugGMb9THwgSbOZbZG4Vvf48Fpku1cxwYC6InGzUkg9qggVXRaCZtWcxtmbbeHWZYyghovm0KRdgju60MCH84wC6EWN+0bywVG80XKwmf5krSAysJjuHklTLqU37vVT+Pc2LuJwT//EG84qJG/U0wEiGmv2Mho5SXTQqQJ9tqJOPLEqmyrZ3fb+lt8M0+3CqITTAgGi7q4Td4M6HjMmRa2PxCNGVNsUTZa78dEghhwM3d/2NqkiDU5EDXGmzVvOpr/AqJbSLxPai+/PzyOwp9PkFPC3Y03Ncqan2M+FOrA0qnV6YKTiw2bRYyj7gPohXjUsiBwndaNfGuLIim9dZj6XecRJX+ikRrexPvZbMRTE67aYpYIT4ReBAgkm835v1tdgJbHCOuWFwiNs15Qs+nONqvhkwvtuDh/Y6eKnxa6dcJJAaNZL1LrauaRlTkca6NvRcr+eFk32qvFz/9cO5s46tIZn6boZlRFBfuNA44HcCD6ukJwqWNWwhMcXcj+rlJ5K/fL+b4uzfoj/JETuFEWyW0ShI7sEuo39nRVxVltfmrB43V4uxl8HS7djiBPRUUdOzVOGWfgwCIyF2nJIcRbTwtk5XtP3QxPjgdp8h8CIWLFCnHII/YcvJXiKZQgSiGAeP5rMF2NABhaagBpsRGUwOmRhmGZxC55svERck7Zp2WoTWjfYHRUH0/4/AmGbE5Tw6j9d07qp8RRa3UfVlAL9Yqk6Yl9Kp0GOVN9EAgK2mdaFba3DxELWqZ77LjTZR9nQdmAVenJDujEd47Wg23ZltltjvNcuQtdCxwOZpQysLNlcFdBJgpMns/TWRNLUdRVvihEOunBMVv4aP0O/fW8KcAJlnPGkQtZe0z6s0Dxoo+iSgJQ9g=="}</script>
+  <script id="encrypted-catalog" type="application/json">{"salt":"+PEzoEMiP7fv8//1x7YsyA==","iv":"XmxFGgGU+aKOn3NU","iterations":600000,"ciphertext":"zY5VZiGgfjTZxs+9JbqwwI61zbibyzTafv+WNSeaLsRSFqXynIWH94T3oCepCw0PbwRTh1J6Q6B6HmGsbmhO0W7p2hfDYPpVojKts5liXrd9vV5tI9SDO2oqekIZ/MvaOMl01rvd7idmTW9K6/GuwO9UcxAIbdSOhI+qS4tA6258fOuBxDRXk+SPVFfxEChQYm0upthyoX0aNOXyL5ii6gsSsKV7tRNUEkWpR4ZHWUslmlUaW8HcxalqFWCtgrQsg4PhpqD9YoXeW6C7Ldl41twv/NysVkd6aRYIm8yc16si1xD5G5ub8N2bV/zj+PmTFDAa9X/+4I+LhMe5TCrtP6ntgU4/GN6Qn2ZAVrjZqdnmx12hp+w08aNa+LWYiFSTqCYITvW2ocBZFEau1yWAqEO2rk3Br8TKKomQbq6/szPi7ZxcSNMcGqGH1VRyPkc7SOPgZu6qSt6Qx7Z2112O8M6BPyN7yuwEpX9dOAmYwRTzzulo9Gj/EX4K1HrWn9PGHi4o4aUlM2qXlY3bpJQNVmULDLE8UvLiRuWLRN8/+UNep0e4SkUnep3tO3QoLHKyw5uQ5gqNh9esKgPTKeh9JNi/pDzb57r09h5dr3qfJzqrr6t9kk7xi/xMfpmnXcpWZJ1P+zEb+4bOucqjSby06W5ZdKAygo/G1aHZSVJ6xNBofV6NOj4HuXsnltyJoQYqWyuZzBAju+J1svt3mU5dsSvuwQYGN79xFaBb1Z76Slh/dwKguEsFKV+7R61/MA3IY7oSvQkwUJtWXeHyvH6PodRoVJwRARTCSmt3NvfdQx7JarX0s/SXE7+Dvbs5CF/b85p4t7oNtPwevQiuf3jpiJUcwjQyqm18GH9wlidshlVsSnE614QAlB9DDZfNeYtqs0nG+qqgGIlPDb7mmoArq8e3+Pps0iFQRX8YQVs/K13CO8UlkMokC/fPHVX0YCwZxazYsM0z9coSvrFAkohr5fai1n8uzB/aVG9pPfNrom66kNt7NJms2knq4Djz5C5cV6F+uuikDWmITR3Gbcklw246pfwUNfKPon6/54LHzY4J8VKMzHLYJcIFtzV55mdOXCjY2vgGMabqN1rX1R86DAzf7ElD5AcZMnkX6XvFu0vByyTf3jyZqr+tmiG7tb6MbI8DP3uXUGKOoZlsPWcfIpfC786Esc6j0yV7HZKx72yC/XdkPSdfAmHk4pTkH210AT243yoDWfa5EAqu03K+3maBDlnoeo9nVKxT0GYtP1+6R0VQKPMpfd9NPl7FDS7ftrvgW4mdSs1AIsfHVe4KrZBEzlgfXF/25TobOlXp4r1RLvQMbd4GQECI/H0Nux1e4wv2NtvHbFBqN8D6Y0cdJ5n5RHZjamU+9Ugb+n+VKtiv6RK8T7vBazF86V4Eu0E1SYdUXwWWaETueu0d0yovfhjLmV3G2D9gEeTCOYkCGOqPStUGwWtk49PhacyKkQ7uoSGSyDgqlboXQDDgX9CL9ylqKePxhHJI9bdgP7X/GGR/I0doUioF35B/oWICXkQux5I6qk7jhoy/KWoUmsOcoRKrMhQ7ycz4TlGtR27vY4hO8Xp84MS/4F27YIGk5xv03Tv0oeoBZQAgWqd239GJwihv0gAqUMEKg+VI+dOdwrJpyqEq0EIdwiIVS7aQekUJFqLIvHgp/qY/fD2bXzYB1Buv8fzA3Vq8FwUxrnKFNAKFDIP1Fmg97YQPIxQPYHND6dNAypIf2ix7gURH8tN6CztNzgiCV6EvtszrWQtnMVPN/dmz910DAAlyuNnxfGznaJW21AXjn4Ekk8vLDWHjl2Hg5chC0Nt6gS9BquMJ83JQy95Hn8v0iIk78zkEF+Lq1x8i9LWtQvw74VDBsc4Q1mIA32+I"}</script>
   <script>
     "use strict";
     const gate = document.getElementById("gate");
@@ -49,8 +65,111 @@
     const submit = document.getElementById("submit");
     const status = document.getElementById("status");
     const lock = document.getElementById("lock");
+    const releases = document.getElementById("releases");
+    const language = document.getElementById("release-language");
+    const stage = document.getElementById("release-stage");
+    const books = document.getElementById("book-list");
+    const downloadStatus = document.getElementById("download-status");
     const payload = JSON.parse(document.getElementById("encrypted-catalog").textContent);
     const bytes = text => Uint8Array.from(atob(text), character => character.charCodeAt(0));
+    const categories = {
+      education: "Education", knowledge: "Knowledge", literature: "Literature",
+      "practical-skills": "Practical skills", games: "Games", activities: "Activities"
+    };
+    const formats = {
+      html: ["HTML", "text/html"], pdf: ["PDF", "application/pdf"], epub: ["EPUB", "application/epub+zip"]
+    };
+    let activeKey = null;
+
+    function options(select, values, display) {
+      const unique = [...new Set(values)].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+      select.replaceChildren(...unique.map(value => new Option(display(value), value)));
+    }
+
+    async function download(asset, button) {
+      const key = activeKey;
+      if (!key || !/^[0-9a-f]{64}$/.test(asset.id) || !Object.hasOwn(formats, asset.format)) return;
+      button.disabled = true;
+      downloadStatus.textContent = "Preparing download…";
+      try {
+        const response = await fetch("encrypted/" + asset.id + ".bin", { credentials: "omit", redirect: "error" });
+        if (!response.ok) throw new Error("Download unavailable");
+        const file = new Uint8Array(await response.arrayBuffer());
+        const opened = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: file.subarray(0, 12), additionalData: new TextEncoder().encode(asset.id) },
+          key, file.subarray(12)
+        );
+        if (activeKey !== key) return;
+        const url = URL.createObjectURL(new Blob([opened], { type: formats[asset.format][1] }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = asset.filename;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        downloadStatus.textContent = "Download ready.";
+      } catch {
+        if (activeKey === key) downloadStatus.textContent = "Couldn’t open the download. Reload the preview and try again.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function showReleases(items) {
+      function render() {
+        const filtered = items.filter(book => book.language === language.value && book.stage === stage.value);
+        const sections = [];
+        for (const [category, label] of Object.entries(categories)) {
+          const group = filtered.filter(book => book.classifications.includes(category));
+          if (!group.length) continue;
+          const section = document.createElement("section");
+          const heading = document.createElement("h2");
+          heading.textContent = label;
+          section.append(heading);
+          for (const book of group.sort((a, b) => a.title.localeCompare(b.title) || b.edition - a.edition)) {
+            const card = document.createElement("article");
+            card.className = "edition";
+            const title = document.createElement("h3");
+            title.textContent = book.title;
+            title.lang = book.language;
+            title.dir = book.direction;
+            const edition = document.createElement("p");
+            edition.textContent = "Edition " + book.edition;
+            const downloads = document.createElement("div");
+            downloads.className = "downloads";
+            for (const asset of book.assets) {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.textContent = "Download " + formats[asset.format][0];
+              button.setAttribute("aria-label", button.textContent + " – " + book.title);
+              button.addEventListener("click", () => download(asset, button));
+              downloads.append(button);
+            }
+            card.append(title, edition, downloads);
+            section.append(card);
+          }
+          sections.push(section);
+        }
+        books.replaceChildren(...sections);
+      }
+
+      function selectStages() {
+        options(stage, items.filter(book => book.language === language.value).map(book => book.stage),
+          value => value ? value.replaceAll("-", " ").replace(/^./, initial => initial.toUpperCase()) : "General");
+        render();
+      }
+
+      const languages = new Intl.DisplayNames(["en"], { type: "language", fallback: "code" });
+      options(language, items.map(book => book.language), value => {
+        try { return languages.of(value); } catch { return value; }
+      });
+      if (items.some(book => book.language === "en")) language.value = "en";
+      language.onchange = selectStages;
+      stage.onchange = render;
+      selectStages();
+      releases.hidden = false;
+    }
 
     document.getElementById("unlock").addEventListener("submit", async event => {
       event.preventDefault();
@@ -72,12 +191,20 @@
         const documentBytes = await crypto.subtle.decrypt(
           { name: "AES-GCM", iv: bytes(payload.iv) }, key, bytes(payload.ciphertext)
         );
-        catalog.srcdoc = new TextDecoder("utf-8", { fatal: true }).decode(documentBytes);
+        const snapshot = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(documentBytes));
+        activeKey = key;
+        if (snapshot.books.length) {
+          showReleases(snapshot.books);
+        } else {
+          catalog.srcdoc = snapshot.landing;
+          catalog.hidden = false;
+        }
         status.textContent = "";
         gate.hidden = true;
         preview.hidden = false;
         lock.focus();
       } catch {
+        activeKey = null;
         status.textContent = "Couldn’t unlock the preview. Check the password and try again.";
         password.focus();
       } finally {
@@ -86,7 +213,15 @@
       }
     });
     lock.addEventListener("click", () => {
+      activeKey = null;
       catalog.removeAttribute("srcdoc");
+      catalog.hidden = true;
+      releases.hidden = true;
+      language.onchange = stage.onchange = null;
+      language.replaceChildren();
+      stage.replaceChildren();
+      books.replaceChildren();
+      downloadStatus.textContent = "";
       preview.hidden = true;
       gate.hidden = false;
       password.focus();
