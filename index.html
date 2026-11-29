@@ -31,6 +31,7 @@
     .edition h3, .edition h4, .edition p { margin-block: 0 .5rem; overflow-wrap: anywhere; }
     .edition details { margin-block-start: .75rem; }
     .edition details summary { cursor: pointer; }
+    .channel-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: #315b4f; }
     #download-status { min-block-size: 1.6em; }
   </style>
 </head>
@@ -62,7 +63,7 @@
       <div id="book-list"></div>
     </section>
   </main>
-  <script id="encrypted-catalog" type="application/json">{"salt":"9oYantnMf3PwvWlDLJMGrA==","iv":"ud5niriOb6HwegpO","iterations":600000,"ciphertext":"yQQfW9Ztt5ZEyOkGMNHsbRCanoYjR4r03jLO+geKX91KqmhS7uWFxU938Ld2vkTcEQKcSu4+1e4qrEh5Ig1FdBBIVs2vWhK49Vq4wXkJ+Z+IxQdAdLfLSqjxoTt810iMoAD2SxVp76nc+lk0ZdYM9K/ur0FchtzDEGQG/Z5G6l7fl7zBSpkWx4A1AuLlmrlaTlLSR59mJRpViNID26xtbtGaqYSTbGgPAmN8thfRbKJe9Tsqs+8pna3zl+kT6ggektseYgeNgtEWQN6WckiL27Aj2Dk3eATkz1+cWTeSLeHkJGSnS+vASk20YMIfjXKHz8do1N41wNA1gijikN9+bhuOzlb9a221k0O4xPkcHEEWlqza+pKmI9X2Fv1v2x+Dn9ScyZLNE8gv1uEAPt/kfoWds7Ib1gFtIxOAEeLNWoLq8DOyUHsrjKSBloXtqr2hS/kSAFij2HwB3/Bok4885B7XGebIce6nc5i7U9Mj2vsQ4qlayBDRwxu58Vjty3r1+nmG1+ny1hnY6ZBU4yfYbtnSt2d9pYCdSFs/lppD2YCpUpRjJI6C1LjAUImGYzwdqtm75U7qqBPC6KSyfYp1ZM3VyMngZvgY4PtbVnjXNNK/q7dhYPCfzHmJegdzQdeAqwBMYhiBaqnauE9YqZXKGTLT4aSS4i8Jsy3RO+AG4UaBidhVT2R2NMOArY2gpF85NWdN6ZhE9Zpi4QZC/KDyuJs0MQ36sTzEqfHdG/L/eeS98C4e5f6RLudGrckAkl5slrkiw8ovlFVjUe/mxpcyOuZKTnwn5T3eXQw+Iwly6mJi9KCPWU7dkBdewDRhTsUS+8ALJiUuc+njjPA+JXqYe0oCxprYjSut02KGQoNc7rbpDMDhxS3cmZuVoHq0cYJ8AfUmpkvlxxVhcEHESF9eWAYY4Jpgm0DIFqsb6OGO94TZXc8IkhYPzWQXKXVmUiUxVccYIJNn2tHbxjNr/gkTggd6NpQ1vcqqmPs4//uWKihSg/oyg4EJiKrorVXe+G8+DVNhM9wX14VvN2C9AqlnA3EmJIJRYhjG5tHiTLv9QbNo4LIPXmfn0XA8CI6NxT65QwpUtkjsOH8AW7GZMq1dMOYOK4spOJfWWTaK3zYRjIEPMsXWfACmcZw250BFve6QpGH3eJ2uEckqMvjVHjkMt50GR5ON7y9LwQDhoZIaV9W8o9NV/gGeYvQT/n8iyU1XG58lge8nyf5cghjlhqjZy2MpTyEk+erdp+KSjcPCU9q4LSikJVvZb4UOozTQssxDmTRoIT0u4I7VZlMIUIqkOzANPJUGXSYd3g4uBjPNqkde9SOoKxc+d9E0GjPo4DUE3+o2io0x0IdnvtvX8S50m14l103hA6BRLaVz8U6AHFuAf+SzANmNrXWLy1kEvv7vphrq5Ep/rv+BZ5vpzoFeoJIceKjOSBiCgXvM5VubzKLwsY8uRs0bIUJWyGKtxyd3HRf6UkQseMpJKNWWsv9gBtIUjfrMHVGaizcSdWtbCYJ9aGRbqbWF4y2O5H8PbdFBQ+WsGjHfTWbwsMyJuqw24F566AJI5i1uFKgGzROsuFyx3f6RG+ykj/DkrbDEV6AzmhnHdZaXE+3BEYhGOmHf21PX4evUH/a4QqFC9b7yCOVq4/XikYBbfhqh4OO7C9gOdpsJGbLgv/t+UE5pMmumkr1Gn9HCNrEUyGybxrxZMDuEvwSbeB6aFkg40rjGsScvOTknMzpuSE5zGDsge0HWT4qdwU2bptD15rrNvbrx/D55Z0F9JcLPMITnFP7j4h++iaaXTwXXq/nFLdD6QGwMwZY+jNgcsdHHuOGVijIsnvVDh62hU+ZhRCO0TNqiKtxhVgk4+XvhuLeyIfQkNQ+hYWtqC1Rx"}</script>
+  <script id="encrypted-catalog" type="application/json">{"salt":"Lth44UaC1PPj2WTC7+Lmig==","iv":"Eain4XRGOw+T4DBx","iterations":600000,"ciphertext":"eKOZV0hXBtIF89Rc9xKOZBkzZ4HEYf+UcYcbycI9jmbUQ6eqHAmZQNjRjv5XT+FOufTsTdRGcJv5OI3owM16tBP66l42eIOj8gGsPglvRAnGL7GtH0Pn29ZbP5B+OqgHU25htCYw1KFo4apo7kv2XENnqgqpYeKTRlO2TFGpnfcS8G70TF619EV9esBQrYaqbdxVv8m8XjIli/xIp6ZH3Q1f98FDCIjr1jf4Ic/giubhJdokITAhvwkPbzCHp0M5oA4MtB5liLefqUx0LAT/E0nHUMZci5B3J8kuG6Su0EucfGo9LnPd2mrA05QLKmdPRIhDOKCr5ai/ouuY97BTtmpnG2q7SPf9ZUysW35K3Lxhm7/xo3PUze/v8ujbcW74/1J2Jty90t87a/R8DyknJzduc5ghMLpVtpwPZqhoRn2WjijMMKambsD1nEcOc/TOvXIk0dbJgUVRqEVWffhGby8qKpss91tWpMIk8kGpg5oznjAevoF9OPb/8pIri1E3to0ItV0s/45t9q50xe67A54lFyRtR9o6EBNwkY/qGI3JHfQVpeOIumEqJBfKUgQqGCOYLndEy1hy/eusgrGmHaPQeLlHjcENr82WdRXc1wK6D0yyHeR44tbYgqojW+xxe6qdAkydhSYRtqSAdncJpG2CpRvK7657behlmBfbrQ5B4BWFuwnOJaCBOtIbl0t3yAzTmjCA+1gREH7hKPY2CC3VsQF2tuWpUiM/Omg9O1wfQFPd8RUzUGfLtojsieMt3ppv/9peAsoH81xpoiQEsMYWAXjCSQuzBtHxu5M83gIys4G6S8fgjwBU/dc5/34WUioZNAXuAoV2J5cDe1IJJ7+vJ8sfio52sgdoxTEDoBuFTm47ENZMxK2ytfvbCuIM3S63BfUFTnQdD6PzB3UQYeaYG1E90ysRFjv2FEVgivQlbD2Eg7yzT9ciF5P3jo3X/jVPyv73jDPI3MDKnjj/QgcvDvYrQ6pqaKHr1Zel+phXVu3XScyb8M+unsLRFyHOeKZfWOWuMl+AgnF57qhtexoiRvNrcNC8iGzD9CHnx3OgJh65cOzfwWHB9/tZu0qBY3ndoCBExzDyTL00teXlBnFAlq3K4PcsXnS59UeSVOvfERo4UZe6Rrah9rxiHLmIICYBvNHeIiYFnGee83V32t7DdJr7aJnUeAuG/4q5WlCijTexSavvkTF6cXtUFqXbAPzuMzYXQquNpD7yfaS+IFjZBfYNHHGw5MfRGqcYiRJR3aZ0hacSuXsjDJSlqhTCFyX4JoiacOTu+J/CxAFp3qXfOvUxoIGET6yMg8Tw1Y+SP0jLYjOgTxd07CS2YazN6UaLWJeJ6jByyXQ9Do9NSvODJaX8L5lMbXpqUM+MP3OYrSHUk/5Ooqaj+7Tb0VCUtswD9SzlDo6A5wRknZh3T7JjItGTZEOLS7r9R6uaOjbyte8qW7tN1v2F1AcQbTnLZEBRYJp5rczLkGszG9YXUM21bGfZHiRhvnaBaDBJgFCaTjmdq/rXSq9mJkGsg315ATX5dlzl2wTEfyx8if3Uzr4nJA43VtbHU3dhCYKZed73SEYNdePrZ751kfbUpEgQNzRHkVbun/8PwqlzVlgo+CTAN+EobYABoo/ogA5RRWy22u0IdSGxnENa3ecqwIhEsdfpsM+wfdhRIMAxxaSQ4a/MrEaHN3LNwhcdVap6qgiiOgO8Hbo7xPT3w3TC4RuJSzaHE2e9BXzsFCZ1x0TBtFnV3hVhFIsxDrHNhOiifX+H7vDSA7GbDCV8t8Qo59kUjc2HLsewLchS+xxQS9ogCneCuWfZl9RgWxoONHS/8v+ziV4gkGzp/sNutFJ0jmlb+1oRX5K8/+K51zyrUtUGMpWz0L94"}</script>
   <script>
     "use strict";
     const gate = document.getElementById("gate");
@@ -88,8 +89,10 @@
     const formats = {
       html: ["HTML", "text/html"], pdf: ["PDF", "application/pdf"], epub: ["EPUB", "application/epub+zip"]
     };
+    const channelLabels = { kindle: "Available on Kindle", print: "Available in print" };
     let activeKey = null;
     let currentBook = null;
+    let standaloneMaterial = false;
     let readRequest = 0;
     let returnFocus = null;
 
@@ -145,6 +148,7 @@
         if (currentBook !== asset.id) {
           const opened = await openAsset(asset, key);
           if (activeKey !== key || request !== readRequest) return;
+          standaloneMaterial = book.kind === "material";
           onlineBook.srcdoc = new TextDecoder("utf-8", { fatal: true }).decode(opened);
           currentBook = asset.id;
         }
@@ -172,7 +176,14 @@
       (returnFocus?.isConnected ? returnFocus : language).focus();
     });
 
-    function editionCard(book, headingLevel) {
+    addEventListener("message", event => {
+      if (!activeKey || !standaloneMaterial || event.source !== onlineBook.contentWindow ||
+          event.origin !== "null" || event.data?.channel !== "library-material-v1" ||
+          event.data.type !== "ready") return;
+      event.source.postMessage({ channel: "library-material-v1", type: "standalone-preview" }, "*");
+    });
+
+    function listingCard(book, headingLevel) {
       const card = document.createElement("article");
       card.className = "edition";
       const title = document.createElement(headingLevel);
@@ -180,7 +191,7 @@
       title.lang = book.language;
       title.dir = book.direction;
       const edition = document.createElement("p");
-      edition.textContent = "Edition " + book.edition;
+      edition.textContent = (book.kind === "material" ? "Version " : "Edition ") + book.edition;
       if (book["in-progress"]) {
         edition.textContent += " · In progress";
         const count = book["chapter-count"];
@@ -197,9 +208,21 @@
         actions.append(button);
       }
       const html = book.assets.find(asset => asset.format === "html");
-      if (html) addAction("Read online", button => readOnline(book, html, button));
+      if (html) addAction(book.play ? "Play online" : "Read online", button => readOnline(book, html, button));
       for (const asset of book.assets) {
         addAction("Download " + formats[asset.format][0], button => download(asset, button));
+      }
+      for (const [channel, label] of Object.entries(channelLabels)) {
+        const target = book.channels?.[channel];
+        if (!target) continue;
+        const link = document.createElement("a");
+        link.className = "channel-link";
+        link.textContent = label;
+        link.href = target;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.setAttribute("aria-label", label + " – " + book.title);
+        actions.append(link);
       }
       card.append(title, edition, actions);
       return card;
@@ -208,7 +231,7 @@
     function showReleases(items) {
       const byBook = new Map();
       for (const book of items) {
-        const key = book.language + "/" + book.id;
+        const key = book.kind + "/" + book.language + "/" + book.id;
         if (!byBook.has(key)) byBook.set(key, []);
         byBook.get(key).push(book);
       }
@@ -225,12 +248,12 @@
           heading.textContent = label;
           section.append(heading);
           for (const [latest, ...earlier] of group.sort(([a], [b]) => a.title.localeCompare(b.title))) {
-            const card = editionCard(latest, "h3");
+            const card = listingCard(latest, "h3");
             if (earlier.length) {
               const archive = document.createElement("details");
               const summary = document.createElement("summary");
-              summary.textContent = "Earlier editions";
-              archive.append(summary, ...earlier.map(book => editionCard(book, "h4")));
+              summary.textContent = latest.kind === "material" ? "Earlier versions" : "Earlier editions";
+              archive.append(summary, ...earlier.map(book => listingCard(book, "h4")));
               card.append(archive);
             }
             section.append(card);
@@ -302,6 +325,7 @@
       activeKey = null;
       readRequest++;
       currentBook = returnFocus = null;
+      standaloneMaterial = false;
       onlineBook.removeAttribute("srcdoc");
       onlineBook.title = "Online book";
       onlineBook.removeAttribute("lang");
