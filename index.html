@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src 'self' about:; base-uri 'none'; form-action 'none'">
+  <title>Private preview</title>
+  <style>
+    :root { background: #faf8f1; color: #22251f; font: 100%/1.6 system-ui, sans-serif; }
+    body { margin: 0; }
+    [hidden] { display: none !important; }
+    #gate { max-inline-size: 28rem; margin-inline: auto; padding: clamp(2rem, 10vw, 6rem) 1rem; }
+    h1 { margin-block: 0 1.5rem; font: 400 clamp(2.1rem, 8vw, 3.7rem)/1.12 Georgia, serif; }
+    label { display: block; margin-block-end: .4rem; }
+    input, button { box-sizing: border-box; min-block-size: 2.75rem; font: inherit; }
+    input { inline-size: 100%; padding: .45rem .7rem; border: 1px solid #767b70; border-radius: .25rem; }
+    button { padding: .35rem .9rem; border: 1px solid #315b4f; border-radius: .25rem; background: #315b4f; color: white; cursor: pointer; }
+    button:disabled { cursor: wait; }
+    :focus-visible { outline: 3px solid #315b4f; outline-offset: 3px; }
+    .actions { margin-block-start: 1rem; }
+    #status { min-block-size: 1.6em; }
+    .toolbar { display: flex; justify-content: end; padding: .5rem 1rem; border-block-end: 1px solid #767b70; }
+    iframe { display: block; inline-size: 100%; block-size: calc(100dvh - 4rem); border: 0; }
+  </style>
+</head>
+<body>
+  <main id="gate">
+    <h1>Private preview</h1>
+    <form id="unlock">
+      <label for="password">Preview password</label>
+      <input id="password" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false">
+      <div class="actions"><button id="submit" type="submit">Unlock preview</button></div>
+      <p id="status" role="status"></p>
+    </form>
+    <noscript>Enable JavaScript to open this preview.</noscript>
+  </main>
+  <main id="preview" hidden>
+    <div class="toolbar"><button type="button" id="lock">Lock preview</button></div>
+    <iframe id="catalog" title="Library catalog" sandbox referrerpolicy="no-referrer"></iframe>
+  </main>
+  <script id="encrypted-catalog" type="application/json">{"salt":"1XAsDW60gm4DyJdkHXSWJg==","iv":"mXuXz3Z33N0k8KFc","iterations":600000,"ciphertext":"3CNYOF5/2AQF3uB9uUQntSHzhjamdCPTRU8MTjb2pxYuSZsu5XCTa7hQgSt9zZr5o8SI2lNYw17/hXqxta7/auDBhpZKRioNSFqMnEA6/V2tN11qAZNNRHO76g7DuMhb1QUGjVrhk5oPBmTgId0k9GRjLepbpcqJeI/ixEPgZEazcuKRJMv+deuf8jI8z7aftIogWn0+tr9kgKGqNZfeovtTborXlOWnjNOiySi4UFyzeSlaroEOPsD7+hYwoRQaK/Y3ffd5RjBVd3xuB9F0rmPQm/988l1Y3JvszWHXIGcAzZW5j2izx5/qplhN9/UiYHg80fArYxfPC/qjlEAzCi9folps3GzQJL9RIOvV19HN4IZBJSPIdCn7jDsiF/NrblzSYVIkc/az+MTVdrYbUBVW4rrptN04VEA+m5Zcgsfbz/SuLCt9RTls9PBQ7RONxaaLJX74MiNg2Er2ONjXP6QU4Mjb0/IQgejpV9CrFk3edUb/Eow41C6qETqzXe5MHgoi7aH0k4VGJCEVnW7SxVwnmlFrEpjWxaxN8Y1s0WbOQlQeKAJqTUVbfjHGOZ9OrZCYIEsFVA/Z03MVT8dADFhXiDlH5QFT8UmfuPueZH70L+E8z5mhZvE98rwD3yUWWL34K/x2/w8mDv4GihZ31c8rgKwX0cSW9CofdLhbmKvRTNRbseNTNZloCr6FXUdwoZwCbOEubEyBu6vUI5gzKZWj+YS6rvKmMcEZIKAUbg6nW0QWyGYSn+Q3M3hgGY8EA8O+zXaZYlqEUYwKDtLcupTxZ9Xbcifq98qD4zHhcyxIidwBNzTGjvHg1EtJQYmW9GVS8GrIjVWcCjQMOATOIDpREMkXdouQ02fmcFcLPQLcbRdw/PQugGMb9THwgSbOZbZG4Vvf48Fpku1cxwYC6InGzUkg9qggVXRaCZtWcxtmbbeHWZYyghovm0KRdgju60MCH84wC6EWN+0bywVG80XKwmf5krSAysJjuHklTLqU37vVT+Pc2LuJwT//EG84qJG/U0wEiGmv2Mho5SXTQqQJ9tqJOPLEqmyrZ3fb+lt8M0+3CqITTAgGi7q4Td4M6HjMmRa2PxCNGVNsUTZa78dEghhwM3d/2NqkiDU5EDXGmzVvOpr/AqJbSLxPai+/PzyOwp9PkFPC3Y03Ncqan2M+FOrA0qnV6YKTiw2bRYyj7gPohXjUsiBwndaNfGuLIim9dZj6XecRJX+ikRrexPvZbMRTE67aYpYIT4ReBAgkm835v1tdgJbHCOuWFwiNs15Qs+nONqvhkwvtuDh/Y6eKnxa6dcJJAaNZL1LrauaRlTkca6NvRcr+eFk32qvFz/9cO5s46tIZn6boZlRFBfuNA44HcCD6ukJwqWNWwhMcXcj+rlJ5K/fL+b4uzfoj/JETuFEWyW0ShI7sEuo39nRVxVltfmrB43V4uxl8HS7djiBPRUUdOzVOGWfgwCIyF2nJIcRbTwtk5XtP3QxPjgdp8h8CIWLFCnHII/YcvJXiKZQgSiGAeP5rMF2NABhaagBpsRGUwOmRhmGZxC55svERck7Zp2WoTWjfYHRUH0/4/AmGbE5Tw6j9d07qp8RRa3UfVlAL9Yqk6Yl9Kp0GOVN9EAgK2mdaFba3DxELWqZ77LjTZR9nQdmAVenJDujEd47Wg23ZltltjvNcuQtdCxwOZpQysLNlcFdBJgpMns/TWRNLUdRVvihEOunBMVv4aP0O/fW8KcAJlnPGkQtZe0z6s0Dxoo+iSgJQ9g=="}</script>
+  <script>
+    "use strict";
+    const gate = document.getElementById("gate");
+    const preview = document.getElementById("preview");
+    const catalog = document.getElementById("catalog");
+    const password = document.getElementById("password");
+    const submit = document.getElementById("submit");
+    const status = document.getElementById("status");
+    const lock = document.getElementById("lock");
+    const payload = JSON.parse(document.getElementById("encrypted-catalog").textContent);
+    const bytes = text => Uint8Array.from(atob(text), character => character.charCodeAt(0));
+
+    document.getElementById("unlock").addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!globalThis.crypto?.subtle) {
+        status.textContent = "Open this preview over HTTPS or in a browser that supports local encryption.";
+        return;
+      }
+      if (submit.disabled) return;
+      const entered = new TextEncoder().encode(password.value);
+      password.value = "";
+      submit.disabled = true;
+      status.textContent = "Unlocking…";
+      try {
+        const base = await crypto.subtle.importKey("raw", entered, "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: bytes(payload.salt), iterations: payload.iterations, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+        );
+        const documentBytes = await crypto.subtle.decrypt(
+          { name: "AES-GCM", iv: bytes(payload.iv) }, key, bytes(payload.ciphertext)
+        );
+        catalog.srcdoc = new TextDecoder("utf-8", { fatal: true }).decode(documentBytes);
+        status.textContent = "";
+        gate.hidden = true;
+        preview.hidden = false;
+        lock.focus();
+      } catch {
+        status.textContent = "Couldn’t unlock the preview. Check the password and try again.";
+        password.focus();
+      } finally {
+        entered.fill(0);
+        submit.disabled = false;
+      }
+    });
+    lock.addEventListener("click", () => {
+      catalog.removeAttribute("srcdoc");
+      preview.hidden = true;
+      gate.hidden = false;
+      password.focus();
+    });
+  </script>
+</body>
+</html>
