@@ -34,6 +34,21 @@
     .logo::after { transform: skewY(-9deg); }
     .text-button { font-weight: 650; text-align: start; }
     .text-button:hover:not(:disabled) { text-decoration: underline; }
+    .toolbar-actions { display: flex; align-items: center; justify-content: end; gap: .5rem; min-inline-size: 0; }
+    #library-options { position: relative; flex: none; }
+    #options-toggle { display: grid; place-items: center; inline-size: 2.75rem; padding: 0; border: 1px solid #839889; border-radius: .5rem; background: transparent; color: var(--green); font-size: 1.25rem; font-weight: 700; line-height: 1; }
+    #options-toggle:hover, #options-toggle[aria-expanded="true"] { background: #edf2e9; }
+    #library-menu { position: absolute; z-index: 3; inset-inline-end: 0; inset-block-start: calc(100% + .5rem); inline-size: min(16rem, calc(100vw - 2rem)); max-block-size: min(25rem, 65dvh); overflow: auto; overscroll-behavior: contain; padding: .35rem; border: 1px solid #b2c2b4; border-radius: .65rem; background: var(--white); box-shadow: 0 .55rem 1.5rem #162e2525; }
+    #library-menu :is(button, a, summary) { display: flex; align-items: center; inline-size: 100%; min-block-size: 2.75rem; padding: .45rem .6rem; border: 0; border-radius: .35rem; background: transparent; color: var(--green); font: inherit; text-align: start; overflow-wrap: anywhere; }
+    #library-menu summary { display: list-item; align-content: center; cursor: pointer; }
+    #library-menu :is(button, a, summary):hover { background: #edf2e9; }
+    #library-menu :focus-visible { outline-offset: -3px; }
+    #library-menu details > div { padding-inline-start: .6rem; }
+    #title-actions:not(:empty) { margin-block-end: .25rem; padding-block-end: .25rem; border-block-end: 1px solid var(--line); }
+    #title-options { max-inline-size: min(26rem, calc(100% - 2rem)); border: 1px solid #b2c2b4; border-radius: .75rem; padding: 1.25rem; color: var(--ink); background: var(--white); }
+    #title-options::backdrop { background: #162e2559; }
+    #title-options h2 { margin-block: 0 1rem; overflow-wrap: anywhere; }
+    .title-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-end: .75rem; }
     .language-picker { min-inline-size: 0; margin: 0; }
     select { min-block-size: 2.75rem; max-inline-size: 100%; padding: .32rem .55rem; border: 1px solid #798e80; border-radius: .45rem; background: var(--white); color: var(--ink); font: inherit; }
     .sr-only { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
@@ -43,17 +58,17 @@
     #reader-print:hover { background: #edf2e9; }
     #back-to-catalog span { margin-inline-end: .35em; }
     #online-book { display: block; inline-size: 100%; block-size: 100%; border: 0; }
-    #releases { inline-size: min(62rem, calc(100% - 3rem)); margin-inline: auto; padding-block: clamp(1.15rem, 3vw, 2.25rem) 2.7rem; }
+    #releases { inline-size: min(66rem, calc(100% - 3rem)); margin-inline: auto; padding-block: clamp(1rem, 3vw, 2rem) 2.7rem; }
     #catalog-home { max-inline-size: 50rem; margin-inline: auto; }
-    .library-actions { display: flex; flex-wrap: wrap; gap: 0 1.15rem; margin-block-end: .65rem; }
-    #releases:has(#catalog-home:not([hidden])) .library-actions,
-    #releases:has(#catalog-home:not([hidden])) #download-status { max-inline-size: 50rem; margin-inline: auto; }
-    .offline-indicator { color: var(--green); font-size: .9rem; font-weight: 650; }
     .catalog-panel { overflow: clip; border: 1px solid var(--line); border-radius: 1rem; background: var(--white); }
     .catalog-header { padding: clamp(1.25rem, 3.5vw, 2.15rem); border-block-end: 1px solid var(--line); background: #edf2e9; }
     .catalog-browse { padding: clamp(1rem, 3.5vw, 2.15rem); }
     #home-title, #results h1 { margin: 0 0 .55rem; font: 400 clamp(2rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: -.045em; overflow-wrap: anywhere; }
-    #results h1 { font-size: clamp(1.85rem, 3.5vw, 2.55rem); }
+    #results h1 { position: relative; margin: 0; font-size: clamp(2.05rem, 5vw, 3.6rem); }
+    .shelf-header { position: relative; isolation: isolate; overflow: clip; padding: clamp(1.15rem, 4vw, 2.5rem); border: 1px solid #b8c8b7; border-radius: .9rem; background: #e8efe4; }
+    .shelf-header::after { content: ""; position: absolute; z-index: -1; inset-inline-end: -2.25rem; inset-block-start: -3rem; inline-size: clamp(8rem, 22vw, 17rem); aspect-ratio: 1; border: clamp(1.35rem, 3vw, 2.65rem) solid #d9e6d7; border-radius: 50%; }
+    #results-description { position: relative; margin-block: .4rem 0; color: var(--muted); overflow-wrap: anywhere; }
+    #book-list:not(:empty) { margin-block-start: clamp(1.1rem, 3vw, 1.8rem); }
     .catalog-intro { margin: 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.125rem); }
     .catalog-search { max-inline-size: 34rem; margin-block-start: 1.3rem; }
     .catalog-search label { font-weight: 650; }
@@ -69,46 +84,65 @@
     .explore-grid, .edition-grid { display: grid; gap: .65rem; }
     .explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grade-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .edition-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); align-items: start; }
-    .edition-grid:has(> .edition:only-child) { max-inline-size: 42rem; }
+    .edition-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); gap: clamp(.8rem, 2vw, 1.45rem); align-items: start; }
     .explore-card { display: grid; align-content: center; gap: .22rem; min-inline-size: 0; min-block-size: 4.5rem; padding: .75rem; border-color: #718778; border-radius: .6rem; background: var(--white); color: var(--ink); text-align: start; overflow-wrap: anywhere; }
     .explore-card:hover { background: #edf2e6; border-color: var(--green); }
+    .explore-card.has-icon { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .7rem; min-block-size: 4.65rem; padding: .7rem; }
+    .explore-card.has-icon::after { content: ""; inline-size: .38rem; block-size: .38rem; margin-inline-end: .2rem; border-block-start: 2px solid #536e5c; border-inline-end: 2px solid #536e5c; transform: rotate(45deg); }
+    .explore-card.has-icon:dir(rtl)::after { transform: rotate(-45deg); }
+    .browse-icon { position: relative; display: grid; place-items: center; inline-size: 2.65rem; block-size: 2.65rem; border-radius: .65rem; background: #e7efe5; color: #225644; }
+    .grade-grid .browse-icon { background: #f6ecda; color: #765731; }
+    .browse-icon::before, .browse-icon::after { content: ""; position: absolute; }
+    .browse-icon[data-icon="calculator"]::before { inline-size: .88rem; block-size: 1.18rem; border: 2px solid; border-radius: .19rem; }
+    .browse-icon[data-icon="calculator"]::after { inset-block-start: .92rem; inset-inline-start: 1.02rem; inline-size: .125rem; block-size: .125rem; border-radius: .04rem; background: currentColor; box-shadow: .16rem 0, .32rem 0, .48rem 0, 0 .27rem, .46rem .27rem, 0 .51rem, .46rem .51rem; }
+    .browse-icon[data-icon="book"]::before, .browse-icon[data-icon="book"]::after { inline-size: .56rem; block-size: .82rem; border: 2px solid; border-radius: .14rem; }
+    .browse-icon[data-icon="book"]::before { inset-inline-end: 50%; transform: skewY(8deg); }
+    .browse-icon[data-icon="book"]::after { inset-inline-start: 50%; transform: skewY(-8deg); }
+    .browse-copy { display: grid; gap: .18rem; min-inline-size: 0; }
+    #subject-links > :only-child, #grade-links > :only-child { grid-column: 1 / -1; }
     .browse-label { font-weight: 650; }
-    #subjects-panel .browse-label { font: 400 clamp(1.1rem, 2.5vw, 1.4rem)/1.25 var(--display); }
+    :is(#subjects-panel, #levels-panel) .browse-label { font: 400 clamp(1.1rem, 2.5vw, 1.4rem)/1.25 var(--display); }
     .browse-detail { color: var(--muted); font-size: .875rem; }
-    .grade-grid .explore-card:not(.wide-card) { text-align: center; }
+    .grade-grid .explore-card:not(.wide-card, :only-child) { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+    .grade-grid .explore-card:not(.wide-card, :only-child)::after { display: none; }
     .wide-card { grid-column: 1 / -1; }
     #empty-catalog { margin: 0; color: var(--muted); }
     .results-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .65rem; max-inline-size: 42rem; }
     .results-tools:has(label:not([hidden])) { margin-block: 1rem; }
-    .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-    .downloads > * { max-inline-size: 100%; overflow-wrap: anywhere; }
-    #results h1 { margin-block-start: .55rem; }
     .results-tools label { display: grid; gap: .2rem; min-inline-size: 0; margin: 0; color: var(--muted); font-size: .9rem; }
-    .edition { padding: .85rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--white); }
-    .edition h2, .edition h3, .edition h4, .edition p { margin-block: 0 .5rem; overflow-wrap: anywhere; }
-    .game-title { max-inline-size: 100%; padding: 0; border: 0; background: none; color: #315b4f; text-align: start; text-decoration: underline; overflow-wrap: anywhere; }
-    .edition details { margin-block-start: .75rem; }
-    .edition details summary { align-content: center; min-block-size: 2.75rem; cursor: pointer; }
+    .edition { min-inline-size: 0; }
+    .edition h2 { margin: 0; font: 650 1rem/1.3 system-ui, sans-serif; }
+    .book-open { display: block; inline-size: 100%; height: auto; padding: 0; border: 0; border-radius: .55rem; background: transparent; color: var(--ink); text-align: start; overflow-wrap: anywhere; }
+    .book-open:hover .book-cover { outline: 2px solid var(--green); outline-offset: 2px; }
+    .book-cover { display: flex; position: relative; isolation: isolate; align-items: start; inline-size: 100%; aspect-ratio: 2 / 3; padding: clamp(.85rem, 2vw, 1.4rem); border-radius: .35rem .65rem .65rem .35rem; overflow: hidden; background: #245747; color: #fffefa; box-shadow: .13rem .26rem .5rem #162e2526; }
+    .book-cover:not(:has(img))::before { content: ""; position: absolute; z-index: -1; inset-block: 0; inset-inline-start: .32rem; border-inline-start: 1px solid #ffffff54; }
+    .book-cover:not(:has(img))::after { content: ""; position: absolute; z-index: -1; inset-inline-end: -14%; inset-block-end: -13%; inline-size: 105%; aspect-ratio: 1; border: .9rem solid #97b9a4; border-radius: 50%; box-shadow: inset 0 0 0 .68rem #517d68; opacity: .7; }
+    .cover-image { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; background: #e6eee3; }
+    .cover-title { font: 500 clamp(1.1rem, 2.1vw, 1.45rem)/1.13 var(--display); }
+    .cover-caption { display: block; padding: .65rem .12rem 0; }
+    .card-progress, .card-edition { margin: .42rem 0 0; color: var(--muted); font-size: .875rem; overflow-wrap: anywhere; }
     .channel-link { display: inline-flex; align-items: center; min-block-size: 2.75rem; color: #315b4f; }
     @media (forced-colors: active) {
       .explore-tabs button[aria-selected="true"] { border-color: Highlight; color: Highlight; }
     }
-    #download-status:empty { margin: 0; }
-    #download-status:not(:empty) { padding: .65rem; background: #edf2e6; border-radius: .4rem; }
+    #download-status { max-inline-size: min(72rem, calc(100% - 2rem)); margin: 0 auto; }
+    #download-status:not(:empty) { margin-block-end: .45rem; padding: .45rem .65rem; background: #edf2e6; border-radius: .4rem; }
     @media (max-width: 36rem) {
       .toolbar, #releases { inline-size: calc(100% - 2rem); }
       .toolbar { min-block-size: 3.8rem; }
       .explore-grid { gap: .4rem; }
+      .edition-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); }
+      .toolbar-actions { gap: .3rem; }
+      #reader-print { padding-inline: .55rem; font-size: .9rem; }
       .explore-tabs { gap: .15rem; }
       .explore-tabs button { padding-inline: .55rem; font-size: .875rem; }
-      .grade-grid button { padding-inline: .25rem; }
+      .grade-grid .explore-card:not(.wide-card, :only-child) { padding-inline: .35rem; }
+    }
+    @media (max-width: 25rem) {
+      #subject-links { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-height: 32rem) {
       #preview.reader-open .toolbar { min-block-size: 0; padding-block: .15rem; }
-    }
-    @media (max-width: 23rem) {
-      .explore-tabs:has(button:nth-child(4 of :not([hidden]))) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
@@ -131,18 +165,24 @@
       <div class="toolbar">
         <button class="brand" type="button" id="home-link"><span class="logo" aria-hidden="true"></span>Library</button>
         <button class="text-button" type="button" id="back-to-catalog" hidden><span aria-hidden="true">←</span> Back to Library</button>
-        <button id="reader-print" type="button" hidden>Print lesson</button>
-        <label class="language-picker" id="language-picker"><span class="sr-only">Content language</span><select id="release-language"></select></label>
+        <div class="toolbar-actions">
+          <button id="reader-print" type="button" hidden>Print lesson</button>
+          <label class="language-picker" id="language-picker"><span class="sr-only">Content language</span><select id="release-language"></select></label>
+          <div id="library-options">
+            <button id="options-toggle" type="button" aria-label="Library options" aria-controls="library-menu" aria-expanded="false" title="Library options"><span aria-hidden="true">⋯</span></button>
+            <div id="library-menu" hidden>
+              <div id="title-actions"></div>
+              <button id="saved-offline" type="button" hidden>Saved offline</button>
+              <button id="check-updates" type="button">Check for updates</button>
+            </div>
+          </div>
+        </div>
       </div>
+      <p id="download-status" role="status"></p>
     </header>
     <main>
       <iframe id="online-book" title="Online book" sandbox="allow-scripts allow-downloads allow-modals" referrerpolicy="no-referrer" hidden></iframe>
       <section id="releases" hidden>
-        <nav class="library-actions" aria-label="Offline Library">
-          <button class="text-button" id="saved-offline" type="button" hidden>Saved offline</button>
-          <button class="text-button" id="check-updates" type="button">Check for updates</button>
-        </nav>
-        <p id="download-status" role="status"></p>
         <div id="catalog-home">
           <section class="catalog-panel" aria-labelledby="home-title">
             <div class="catalog-header">
@@ -161,7 +201,6 @@
                 <button type="button" role="tab" id="subjects-tab" data-facet="subjects" aria-controls="subjects-panel" aria-selected="true"></button>
                 <button type="button" role="tab" id="grades-tab" data-facet="stages" aria-controls="grades-panel" aria-selected="false" tabindex="-1"></button>
                 <button type="button" role="tab" id="levels-tab" data-facet="levels" aria-controls="levels-panel" aria-selected="false" tabindex="-1"></button>
-                <button type="button" role="tab" id="categories-tab" data-facet="categories" aria-controls="categories-panel" aria-selected="false" tabindex="-1"></button>
               </div>
               <div role="tabpanel" id="subjects-panel" aria-labelledby="subjects-tab" tabindex="0">
                 <h2 class="facet-title" dir="auto"></h2>
@@ -178,18 +217,15 @@
                 <p class="facet-help" dir="auto"></p>
                 <div class="explore-grid" id="level-links"></div>
               </div>
-              <div role="tabpanel" id="categories-panel" aria-labelledby="categories-tab" tabindex="0" hidden>
-                <h2 class="facet-title" dir="auto"></h2>
-                <p class="facet-help" dir="auto"></p>
-                <div class="explore-grid" id="category-links"></div>
-              </div>
               <p id="empty-catalog" hidden>No titles have been published yet.</p>
             </div>
           </section>
         </div>
         <div id="results" hidden>
-          <button class="text-button" type="button" id="back-home">Back to Library</button>
-          <h1 id="results-title" dir="auto" tabindex="-1"></h1>
+          <header class="shelf-header">
+            <h1 id="results-title" dir="auto" tabindex="-1"></h1>
+            <p id="results-description" dir="auto" hidden></p>
+          </header>
           <div class="results-tools">
             <label id="stage-picker" hidden>Stage <select id="release-stage"></select></label>
             <label id="topic-picker" hidden>Topic <select id="release-topic"></select></label>
@@ -199,7 +235,12 @@
       </section>
     </main>
   </div>
-  <script id="encrypted-catalog" type="application/json">{"salt":"F4pqx7JxYyDxrct2UFrIJJyjtLu7PQOwr6cTlgOGRCo=","key-id":"544741c9a94716ccb7e6a59d82547e899bbe1f99bf5604fba0d56a473cc020e1","iv":"uPDw5yELzZZ2BMXD","iterations":600000,"ciphertext":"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"}</script>
+  <dialog id="title-options" aria-labelledby="title-options-heading">
+    <h2 id="title-options-heading" dir="auto"></h2>
+    <div class="title-links" id="title-options-links"></div>
+    <button class="text-button" type="button" id="title-options-close">Close</button>
+  </dialog>
+  <script id="encrypted-catalog" type="application/json">{"salt":"F4pqx7JxYyDxrct2UFrIJJyjtLu7PQOwr6cTlgOGRCo=","key-id":"544741c9a94716ccb7e6a59d82547e899bbe1f99bf5604fba0d56a473cc020e1","iv":"Heh00r6S5PsOZ3Kq","iterations":600000,"ciphertext":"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"}</script>
   <script>
     "use strict";
     const byId = id => document.getElementById(id);
@@ -211,6 +252,8 @@
     const back = document.getElementById("back-to-catalog");
     const readerPrint = byId("reader-print");
     const homeLink = byId("home-link");
+    const optionsToggle = byId("options-toggle");
+    const libraryMenu = byId("library-menu");
     let onlineBook = document.getElementById("online-book");
     const releases = document.getElementById("releases");
     const home = byId("catalog-home");
@@ -229,8 +272,7 @@
     const facetValues = {
       subjects: book => book.subjects ?? book.topics,
       stages: book => book.stages,
-      levels: book => book.levels,
-      categories: book => book.classifications
+      levels: book => book.levels
     };
     const tabs = [...document.querySelectorAll(".explore-tabs [role=tab]")];
     const formats = {
@@ -251,6 +293,10 @@
     let browse = null;
     let browseTrigger = null;
     let offlineAvailable = false;
+    let readingBook = null;
+    let shelfBooks = [];
+    const shelfProgress = new Map();
+    const openedTitles = new Set();
 
     function options(select, values, display) {
       const unique = [...new Set(values)].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
@@ -434,6 +480,11 @@
       let printableFrame;
       const announce = ({ available, label, language }) =>
         parent.postMessage({ channel, type: "availability", available, label, language }, "*");
+      function queryAvailability() {
+        reader.querySelector("iframe")?.contentWindow?.postMessage({ channel, type: "query" }, "*");
+      }
+      reader.addEventListener("load", queryAvailability, true);
+      queryAvailability();
       new MutationObserver(() => {
         printableFrame = null;
         announce({ available: false });
@@ -455,15 +506,16 @@
     function connectMaterialPrint({ channel }) {
       const button = document.getElementById("print-lesson");
       if (!button || button.hidden) return;
-      addEventListener("message", event => {
-        if (event.source === parent && event.data?.channel === channel && event.data.type === "print") {
-          button.click();
-        }
-      });
-      button.hidden = true;
-      parent.postMessage({
+      const announce = () => parent.postMessage({
         channel, type: "availability", available: true, label: button.textContent, language: button.lang
       }, "*");
+      addEventListener("message", event => {
+        if (event.source !== parent || event.data?.channel !== channel) return;
+        if (event.data.type === "print") button.click();
+        if (event.data.type === "query") announce();
+      });
+      button.hidden = true;
+      announce();
     }
 
     function readerMarkup(html, book, state) {
@@ -569,7 +621,11 @@
         }
         onlineBook.title = book.title;
         onlineBook.lang = book.language;
-        returnFocus = button;
+        if (!readingBook) returnFocus = button;
+        readingBook = book;
+        openedTitles.add(releaseKey(book));
+        try { localStorage.setItem(openedKey(book), "1"); } catch { /* Keep progress for this visit. */ }
+        updateCardProgress(book);
         releases.hidden = true;
         onlineBook.hidden = false;
         showReader(true);
@@ -588,18 +644,45 @@
 
     function showReader(open) {
       preview.classList.toggle("reader-open", open);
-      back.hidden = !open;
+      back.hidden = !open && !browse;
       readerPrint.hidden = !open || !printAvailable;
-      homeLink.hidden = open;
+      homeLink.hidden = open || Boolean(browse);
       languagePicker.hidden = open || !editions.length || Boolean(browse?.saved || browse?.updates);
     }
 
     back.addEventListener("click", () => {
+      if (onlineBook.hidden) {
+        navigate(null, browseTrigger);
+        return;
+      }
       onlineBook.hidden = true;
+      readingBook = null;
+      closeOptions();
       showReader(false);
       releases.hidden = false;
-      (returnFocus?.isConnected ? returnFocus : homeLink).focus();
+      downloadStatus.textContent = "";
+      (returnFocus?.isConnected ? returnFocus : resultsTitle).focus();
     });
+
+    optionsToggle.addEventListener("click", () => {
+      if (!libraryMenu.hidden) {
+        closeOptions();
+        return;
+      }
+      renderTitleActions();
+      libraryMenu.hidden = false;
+      optionsToggle.setAttribute("aria-expanded", "true");
+    });
+    addEventListener("pointerdown", event => {
+      if (!libraryMenu.hidden && !byId("library-options").contains(event.target)) closeOptions();
+    });
+    addEventListener("keydown", event => {
+      if (!libraryMenu.hidden && event.key === "Escape") {
+        event.preventDefault();
+        closeOptions(true);
+      }
+    });
+    byId("title-options-close").addEventListener("click", () => byId("title-options").close());
 
     readerPrint.addEventListener("click", () => {
       if (!readerPrint.hidden) onlineBook.contentWindow.postMessage({ channel: printChannel, type: "print" }, "*");
@@ -624,105 +707,209 @@
                  completion?.entries.some(entry => entry.id === message.entry)) {
         try { localStorage.setItem(completionKey(completion, message.entry), "1"); }
         catch { /* The current reader still marks the lesson complete. */ }
+        if (readingBook) updateCardProgress(readingBook);
       }
     });
 
-    function listingCard(book, headingLevel) {
+    function titleKey(book) {
+      return [book.kind, book.language, book.id].join("/");
+    }
+
+    function openedKey(book) {
+      return "library-opened-v1:" + appRoot.pathname + ":" + releaseKey(book);
+    }
+
+    function updateCardProgress(book) {
+      const release = releaseKey(book);
+      const label = shelfProgress.get(release);
+      if (!label) return;
+      let started = openedTitles.has(release);
+      let completed = 0;
+      const entries = book["lesson-ids"] ?? [];
+      try {
+        started ||= localStorage.getItem(openedKey(book)) === "1";
+        completed = entries.filter(entry => localStorage.getItem(completionKey({ release }, entry)) === "1").length;
+      } catch { /* Progress from this device may be unavailable. */ }
+      label.textContent = completed
+        ? completed + " of " + entries.length + " lessons complete"
+        : started ? "Started" : "";
+      label.hidden = !label.textContent;
+    }
+
+    function closeOptions(restore = false) {
+      libraryMenu.hidden = true;
+      optionsToggle.setAttribute("aria-expanded", "false");
+      if (restore) optionsToggle.focus();
+    }
+
+    function addAction(container, label, run) {
+      const control = document.createElement("button");
+      control.type = "button";
+      control.textContent = label;
+      control.addEventListener("click", () => {
+        if (libraryMenu.contains(control)) closeOptions(true);
+        run(control);
+      });
+      container.append(control);
+    }
+
+    function appendFormats(container, book) {
+      for (const asset of book.assets) {
+        if (asset.format !== "html") {
+          addAction(container, "Download " + formats[asset.format][0], control => download(asset, control));
+        }
+      }
+      for (const [channel, label] of Object.entries(channelLabels)) {
+        const target = book.channels?.[channel];
+        if (!target) continue;
+        const link = document.createElement("a");
+        link.className = "channel-link";
+        link.textContent = label;
+        link.href = target;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        container.append(link);
+      }
+    }
+
+    function htmlAsset(book) {
+      return book.assets.find(asset => asset.format === "html");
+    }
+
+    function openTitle(book, control) {
+      const asset = htmlAsset(book);
+      if (asset) {
+        readOnline(book, asset, control);
+        return;
+      }
+      const heading = byId("title-options-heading");
+      heading.textContent = book.title;
+      heading.lang = book.language;
+      const links = byId("title-options-links");
+      links.replaceChildren();
+      appendFormats(links, book);
+      byId("title-options").showModal();
+    }
+
+    function optionGroup(container, label) {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = label;
+      const items = document.createElement("div");
+      details.append(summary, items);
+      container.append(details);
+      return items;
+    }
+
+    function renderTitleActions() {
+      const container = byId("title-actions");
+      container.replaceChildren();
+      if (readingBook) {
+        const book = readingBook;
+        const asset = htmlAsset(book);
+        if (offlineAvailable && asset) {
+          if (savedEditions.has(releaseKey(book))) {
+            addAction(container, "Remove download", control => removeEdition(book, control));
+          } else {
+            addAction(container, "Save for offline", control => saveEdition(book, asset, control));
+          }
+        }
+        appendFormats(container, book);
+        const family = editions.find(([latest]) => titleKey(latest) === titleKey(book)) ?? [];
+        const otherEditions = family.filter(item => releaseKey(item) !== releaseKey(book));
+        if (otherEditions.length) {
+          const name = book.kind === "material" ? "Version " : "Edition ";
+          const items = optionGroup(container, book.kind === "material" ? "Other versions" : "Other editions");
+          for (const item of otherEditions) addAction(items, name + item.edition, control => openTitle(item, control));
+        }
+      } else if (browse && offlineAvailable) {
+        const removing = Boolean(browse.saved);
+        const listed = shelfBooks.filter(book => htmlAsset(book) && savedEditions.has(releaseKey(book)) === removing);
+        if (!listed.length) return;
+        const label = removing ? "Remove download" : "Save for offline";
+        const destination = listed.length === 1 ? container : optionGroup(container, label);
+        for (const book of listed) {
+          const duplicate = listed.some(item => item !== book && item.title === book.title);
+          const edition = duplicate ? " · " + (book.kind === "material" ? "Version " : "Edition ") + book.edition : "";
+          const text = (listed.length === 1 ? label + " · " : "") + book.title + edition;
+          addAction(destination, text, control => removing
+            ? removeEdition(book, control)
+            : saveEdition(book, htmlAsset(book), control));
+        }
+      }
+    }
+
+    function listingCard(book, showEdition) {
       const card = document.createElement("article");
       card.className = "edition";
-      const title = document.createElement(headingLevel);
+      const heading = document.createElement("h2");
+      heading.lang = book.language;
+      heading.dir = book.direction;
+      const control = document.createElement("button");
+      control.className = "book-open";
+      control.type = "button";
+      const cover = document.createElement("span");
+      cover.className = "book-cover";
+      const title = document.createElement("span");
       title.textContent = book.title;
-      title.lang = book.language;
-      title.dir = book.direction;
-      const edition = document.createElement("p");
-      edition.textContent = (book.kind === "material" ? "Version " : "Edition ") + book.edition;
-      if (book["in-progress"]) {
-        edition.textContent += " · In progress";
-        const count = book["chapter-count"];
-        if (count) edition.textContent += " · " + count + (count === 1 ? " chapter" : " chapters") + " available";
-      }
-      const actions = document.createElement("div");
-      actions.className = "downloads";
-      function addAction(label, handle) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = label;
-        button.setAttribute("aria-label", label + " – " + book.title);
-        button.addEventListener("click", () => handle(button));
-        actions.append(button);
-        return button;
-      }
-      const html = book.assets.find(asset => asset.format === "html");
-      const saved = html && savedEditions.has(releaseKey(book));
-      let readButton;
-      if (html && book.play) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "game-title";
-        button.textContent = book.title;
-        button.addEventListener("click", () => readOnline(book, html, button));
-        title.replaceChildren(button);
-      } else if (html) {
-        readButton = addAction(saved ? "Open saved" : "Read online", button => readOnline(book, html, button));
-      }
-      const indicator = document.createElement("p");
-      indicator.className = "offline-indicator";
-      indicator.textContent = "Saved offline";
-      indicator.hidden = !saved || Boolean(browse?.saved);
-      if (browse?.saved) {
-        addAction("Remove download", button => removeEdition(book, button)).classList.add("text-button");
+      if (book.cover && /^data:image[/](?:svg[+]xml|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(book.cover)) {
+        const image = document.createElement("img");
+        image.src = book.cover;
+        image.alt = "";
+        image.className = "cover-image";
+        cover.append(image);
+        title.className = "cover-caption";
+        control.append(cover, title);
       } else {
-        if (html && offlineAvailable && !saved) {
-          addAction("Save for offline", button => saveEdition(book, html, button, hadFocus => {
-            indicator.hidden = false;
-            if (readButton) {
-              readButton.textContent = "Open saved";
-              readButton.setAttribute("aria-label", "Open saved – " + book.title);
-            }
-            // Preserve the keyboard position when the save action disappears.
-            if (hadFocus && (document.activeElement === button || document.activeElement === document.body)) {
-              (readButton ?? title.firstElementChild).focus();
-            }
-            button.remove();
-          }));
-        }
-        for (const asset of book.assets) {
-          if (asset.format === "html") continue;
-          addAction("Download " + formats[asset.format][0], button => download(asset, button));
-        }
-        for (const [channel, label] of Object.entries(channelLabels)) {
-          const target = book.channels?.[channel];
-          if (!target) continue;
-          const link = document.createElement("a");
-          link.className = "channel-link";
-          link.textContent = label;
-          link.href = target;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.setAttribute("aria-label", label + " – " + book.title);
-          actions.append(link);
+        const shortTitle = document.createElement("span");
+        const abbreviated = book.title.length > 54;
+        shortTitle.className = "cover-title";
+        shortTitle.textContent = abbreviated ? book.title.slice(0, 51).trimEnd() + "…" : book.title;
+        cover.append(shortTitle);
+        control.append(cover);
+        if (abbreviated) {
+          shortTitle.setAttribute("aria-hidden", "true");
+          title.className = "cover-caption";
+          control.append(title);
         }
       }
-      card.append(title, edition, indicator);
-      if (actions.childElementCount) card.append(actions);
+      control.addEventListener("click", () => openTitle(book, control));
+      heading.append(control);
+      card.append(heading);
+      if (showEdition) {
+        const edition = document.createElement("p");
+        edition.className = "card-edition";
+        edition.textContent = (book.kind === "material" ? "Version " : "Edition ") + book.edition;
+        card.append(edition);
+      }
+      const progress = document.createElement("p");
+      progress.className = "card-progress";
+      progress.id = "shelf-progress-" + shelfProgress.size;
+      progress.hidden = true;
+      control.setAttribute("aria-describedby", progress.id);
+      card.append(progress);
+      shelfProgress.set(releaseKey(book), progress);
+      updateCardProgress(book);
       return card;
     }
 
-    function listings(group) {
-      const grid = document.createElement("div");
-      grid.className = "edition-grid";
-      for (const [latest, ...earlier] of group.sort(([a], [b]) => a.title.localeCompare(b.title))) {
-        const card = listingCard(latest, "h2");
-        if (earlier.length) {
-          const archive = document.createElement("details");
-          const summary = document.createElement("summary");
-          summary.textContent = latest.kind === "material" ? "Earlier versions" : "Earlier editions";
-          archive.append(summary, ...earlier.map(book => listingCard(book, "h3")));
-          card.append(archive);
+    function renderShelf(items, emptyMessage) {
+      shelfBooks = [...items].sort((a, b) => a.title.localeCompare(b.title) || b.edition - a.edition);
+      shelfProgress.clear();
+      if (shelfBooks.length) {
+        const counts = new Map();
+        for (const book of shelfBooks) counts.set(book.title, (counts.get(book.title) ?? 0) + 1);
+        const grid = document.createElement("div");
+        grid.className = "edition-grid";
+        for (const book of shelfBooks) {
+          grid.append(listingCard(book, counts.get(book.title) > 1));
         }
-        grid.append(card);
+        books.replaceChildren(grid);
+      } else {
+        const empty = document.createElement("p");
+        empty.textContent = emptyMessage;
+        books.replaceChildren(empty);
       }
-      return grid;
     }
 
     function languageEditions() {
@@ -740,46 +927,52 @@
     }
 
     function matchesCard(book, facet, card) {
+      if (facet === "levels") return book.levels?.includes(card.id) === true;
       return (facetValues[facet](book) ?? []).some(value => value === card.id || card.values?.includes(value)) ||
         (card.tags ?? []).some(tag => book.topics.includes(tag) || book.subjects?.includes(tag));
     }
 
-    function browseCard(facet, card, count) {
+    function browseCard(facet, card) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "explore-card";
       if (facet === "stages" && !/^grade-\d+$/.test(card.id)) button.classList.add("wide-card");
+      if (facet === "subjects" || facet === "stages") {
+        const icon = document.createElement("span");
+        icon.className = "browse-icon";
+        icon.dataset.icon = card.icon ?? "book";
+        icon.setAttribute("aria-hidden", "true");
+        button.classList.add("has-icon");
+        button.append(icon);
+      }
+      const copy = document.createElement("span");
+      copy.className = "browse-copy";
       const label = document.createElement("span");
       label.className = "browse-label";
       label.dir = "auto";
       label.textContent = card.label;
-      button.append(label);
+      copy.append(label);
       if (card.description) {
         const description = document.createElement("span");
         description.className = "browse-detail";
         description.dir = "auto";
         description.textContent = card.description;
-        button.append(description);
+        copy.append(description);
       }
-      const amount = document.createElement("span");
-      amount.className = "browse-detail";
-      amount.textContent = count === 1 ? "1 title" : count + " titles";
-      button.append(amount);
+      button.append(copy);
       button.addEventListener("click", () => navigate({ facet, card }, button));
       return button;
     }
 
     function populatedCards(facet, groups) {
       const configured = browseRules[facet].cards;
+      if (facet !== "stages") return configured.filter(card => groups.some(([book]) => matchesCard(book, facet, card)));
       const covered = new Set(configured.flatMap(card => [card.id, ...(card.values ?? [])]));
       const remaining = [...new Set(groups.flatMap(([book]) => facetValues[facet](book) ?? []))]
         .filter(value => value && !covered.has(value))
         .sort((a, b) => a.localeCompare(b, "en", { numeric: true }))
-        .map(value => ({ id: value, label: facet === "levels" ? value : nameOf(value) }));
-      return [...configured, ...remaining].flatMap(card => {
-        const count = groups.filter(([book]) => matchesCard(book, facet, card)).length;
-        return count ? [{ card, count }] : [];
-      });
+        .map(value => ({ id: value, label: nameOf(value) }));
+      return [...configured, ...remaining].filter(card => groups.some(([book]) => matchesCard(book, facet, card)));
     }
 
     function renderHome() {
@@ -787,7 +980,7 @@
       const selected = tabs.find(tab => tab.getAttribute("aria-selected") === "true");
       for (const tab of tabs) {
         const facet = tab.dataset.facet;
-        const buttons = populatedCards(facet, groups).map(({ card, count }) => browseCard(facet, card, count));
+        const buttons = populatedCards(facet, groups).map(card => browseCard(facet, card));
         const panel = byId(tab.getAttribute("aria-controls"));
         panel.querySelector(".explore-grid").replaceChildren(...buttons);
         tab.hidden = buttons.length === 0;
@@ -811,51 +1004,49 @@
 
     function renderResults(reset, chosenStage = "") {
       const { facet, card, titleTerms, saved, updates } = browse;
+      const description = byId("results-description");
       if (saved || updates) {
         resultsTitle.textContent = saved ? "Saved offline" : "New releases";
+        description.hidden = true;
         byId("stage-picker").hidden = byId("topic-picker").hidden = true;
-        const items = saved ? [...savedEditions.values()].map(item => item.book) : updates;
-        if (items.length) books.replaceChildren(listings(items.map(item => [item])));
-        else {
-          const empty = document.createElement("p");
-          empty.textContent = "Save a book, lesson, or game to use it without a connection.";
-          books.replaceChildren(empty);
-        }
+        const available = new Map(editions.flat().map(book => [releaseKey(book), book]));
+        const items = saved ? [...savedEditions.values()].map(({ book }) => available.get(releaseKey(book)) ?? book) : updates;
+        renderShelf(items, "Save a book, lesson, or game to use it without a connection.");
         return;
       }
-      const byCategory = facet === "categories";
       resultsTitle.textContent = titleTerms ? "Search results" : card.label;
       const scope = languageEditions().filter(([book]) => matchesBrowse(book, browse));
-      const stages = byCategory ? populatedCards("stages", scope) : [];
+      const canFilter = facet === "levels" && scope.length > 1;
+      const stages = canFilter ? populatedCards("stages", scope) : [];
       if (reset) {
-        stageFilter.replaceChildren(...stages.map(({ card }) => new Option(card.label, card.id)));
+        stageFilter.replaceChildren(...stages.map(card => new Option(card.label, card.id)));
         if (stages.length) stageFilter.prepend(new Option("All stages", ""));
-        stageFilter.value = stages.some(({ card }) => card.id === chosenStage) ? chosenStage : "";
+        stageFilter.value = stages.some(card => card.id === chosenStage) ? chosenStage : "";
       }
-      const selectedStage = stages.find(({ card }) => card.id === stageFilter.value)?.card;
+      const selectedStage = stages.find(card => card.id === stageFilter.value);
       const stageGroups = selectedStage ? scope.filter(([book]) => matchesCard(book, "stages", selectedStage)) : scope;
       if (reset) {
-        const topics = byCategory ? stageGroups.flatMap(([book]) => book.topics) : [];
+        const topics = canFilter && stageGroups.length > 1 ? stageGroups.flatMap(([book]) => book.topics) : [];
         options(topic, topics, nameOf);
         if (topics.length) topic.prepend(new Option("All topics", ""));
         topic.value = "";
       }
-      byId("stage-picker").hidden = !byCategory || stageFilter.options.length < 2;
-      byId("topic-picker").hidden = !byCategory || topic.options.length === 0;
+      byId("stage-picker").hidden = stages.length < 2;
+      byId("topic-picker").hidden = topic.options.length < 3;
       const filtered = topic.value ? stageGroups.filter(([book]) => book.topics.includes(topic.value)) : stageGroups;
-      if (!filtered.length) {
-        const empty = document.createElement("p");
-        empty.textContent = titleTerms ? "No titles match your search." : "No titles match these filters.";
-        books.replaceChildren(empty);
-      } else {
-        books.replaceChildren(listings(filtered));
-      }
+      description.textContent = card?.description ?? (filtered.length === 1 ? "1 title" : filtered.length + " titles");
+      description.hidden = false;
+      renderShelf(filtered.map(([book]) => book), titleTerms ? "No titles match your search." : "No titles match these filters.");
     }
 
     function navigate(next, trigger = null) {
       browse = next;
       browseTrigger = next ? trigger : null;
       readRequest++;
+      readingBook = null;
+      onlineBook.hidden = true;
+      releases.hidden = false;
+      closeOptions();
       home.hidden = Boolean(next);
       results.hidden = !next;
       showReader(false);
@@ -865,6 +1056,8 @@
         resultsTitle.focus({ preventScroll: true });
         scrollTo(0, 0);
       } else {
+        shelfBooks = [];
+        shelfProgress.clear();
         books.replaceChildren();
         if (trigger?.isConnected) trigger.focus();
         else {
@@ -886,7 +1079,7 @@
       }
       const byBook = new Map();
       for (const book of items) {
-        const key = book.kind + "/" + book.language + "/" + book.id;
+        const key = titleKey(book);
         if (!byBook.has(key)) byBook.set(key, []);
         byBook.get(key).push(book);
       }
@@ -899,6 +1092,12 @@
       home.hidden = false;
       results.hidden = true;
       browse = null;
+      browseTrigger = null;
+      shelfBooks = [];
+      shelfProgress.clear();
+      books.replaceChildren();
+      readingBook = null;
+      closeOptions();
       renderHome();
       onlineBook.hidden = true;
       showReader(false);
@@ -928,7 +1127,6 @@
       else titleQuery.focus();
     });
     homeLink.addEventListener("click", () => navigate(null));
-    byId("back-home").addEventListener("click", () => navigate(null, browseTrigger));
     language.addEventListener("change", () => {
       readRequest++;
       downloadStatus.textContent = "";
@@ -1097,10 +1295,9 @@ async function ensureOfflineShell() {
   await cache.put(appShell, response);
 }
 
-async function saveEdition(book, asset, button, onSaved) {
+async function saveEdition(book, asset, button) {
   const key = activeKey;
   const envelope = payload;
-  const hadFocus = document.activeElement === button;
   button.disabled = true;
   downloadStatus.textContent = "Saving for offline…";
   try {
@@ -1113,7 +1310,6 @@ async function saveEdition(book, asset, button, onSaved) {
     savedRevision++;
     savedEditions.set(releaseKey(book), { record, book });
     navigator.storage?.persist?.().catch(() => {});
-    onSaved(hadFocus);
     downloadStatus.textContent = "Saved offline.";
   } catch {
     downloadStatus.textContent = navigator.onLine
@@ -1143,12 +1339,90 @@ async function removeEdition(book, button) {
   }
 }
 
+async function refreshSavedTitles(snapshot, key, envelope) {
+  const report = { updated: 0, failed: 0 };
+  if (!await loadSavedEditions()) return report;
+  const latest = new Map();
+  for (const book of snapshot.books) {
+    if (!htmlAsset(book)) continue;
+    const title = titleKey(book);
+    if (!latest.has(title) || latest.get(title).edition < book.edition) latest.set(title, book);
+  }
+  const upgrades = new Map();
+  for (const item of savedEditions.values()) {
+    const book = latest.get(titleKey(item.book));
+    if (!book || book.edition <= item.book.edition) continue;
+    if (!upgrades.has(book)) upgrades.set(book, []);
+    upgrades.get(book).push(item);
+  }
+  if (upgrades.size) downloadStatus.textContent = "Updating saved titles…";
+  for (const [book, older] of upgrades) {
+    try {
+      const asset = htmlAsset(book);
+      let record = savedEditions.get(releaseKey(book))?.record;
+      if (record) {
+        try {
+          await decryptAsset({ id: record.assetId }, record.key, await record.file.arrayBuffer());
+        } catch {
+          record = null;
+        }
+      }
+      if (!record) {
+        const file = await fetchAsset(asset);
+        await decryptAsset(asset, key, await file.arrayBuffer());
+        record = { envelope, key, file, assetId: asset.id };
+      }
+      const id = await savedRecordId(book);
+      const previous = await Promise.all(older.map(async item => ({
+        id: await savedRecordId(item.book), assetId: item.record.assetId
+      })));
+      let replaced = false;
+      await savedTransaction("readwrite", store => {
+        const request = store.getAll();
+        request.onsuccess = () => {
+          const current = new Set(request.result.map(item => item.assetId));
+          const present = previous.filter(item => current.has(item.assetId));
+          if (!present.length) return;
+          store.put(record, id);
+          for (const item of present) store.delete(item.id);
+          replaced = true;
+        };
+        return request;
+      });
+      if (replaced) {
+        savedRevision++;
+        report.updated++;
+      }
+    } catch {
+      // Each title keeps its earlier copy if the replacement cannot be verified and stored.
+      report.failed++;
+    }
+  }
+  if (report.updated) await loadSavedEditions();
+  return report;
+}
+
+const updateNoticeKey = "library-update-notice:" + appRoot.pathname;
+
+function restoreUpdateNotice(snapshot) {
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(updateNoticeKey));
+    if (!pending || pending.catalog !== payload.iv) return;
+    sessionStorage.removeItem(updateNoticeKey);
+    const newest = snapshot.books.filter(book => pending.newest.includes(releaseKey(book)));
+    if (newest.length) navigate({ updates: newest });
+    downloadStatus.textContent = pending.message;
+  } catch { /* The updated library can still open without session storage. */ }
+}
+
 async function applyUpdate(update, snapshot, key) {
   const cancel = byId("cancel-update");
   cancel.disabled = true;
   const known = new Set(editions.flat().map(releaseKey));
   const newest = snapshot.books.filter(book => !known.has(releaseKey(book)));
+  const changed = update.envelope.ciphertext !== payload.ciphertext;
   let cached = false;
+  let progress = { updated: 0, failed: 0 };
   try {
     if (await workerReady) {
       // Save the new credential first. Its key ID leaves the previous catalog's
@@ -1157,9 +1431,22 @@ async function applyUpdate(update, snapshot, key) {
       const cache = await caches.open(shellCacheName);
       await cache.put(appShell, update.response);
       cached = true;
+      progress = await refreshSavedTitles(snapshot, key, update.envelope);
     }
   } catch {
     // Readers can still browse the fresh snapshot in this visit.
+  }
+  const message = (changed ? "Library updated." : "You’re up to date.") +
+    (progress.updated === 1 ? " 1 saved title updated." : progress.updated ? " " + progress.updated + " saved titles updated." : "") +
+    (progress.failed ? " Some saved titles couldn’t be updated. Their offline copies are still available." : "");
+  if (cached && changed) {
+    try {
+      sessionStorage.setItem(updateNoticeKey, JSON.stringify({
+        catalog: update.envelope.iv, newest: newest.map(releaseKey), message
+      }));
+    } catch { /* The shell can still reload without a message. */ }
+    location.replace(appShell.href);
+    return;
   }
   activeKey = key;
   payload = update.envelope;
@@ -1169,16 +1456,13 @@ async function applyUpdate(update, snapshot, key) {
   cancel.hidden = true;
   cancel.disabled = false;
   status.textContent = "";
-  showReleases(snapshot.books, snapshot.browse);
-  if (newest.length) {
-    navigate({ updates: newest });
-    downloadStatus.textContent = cached ? "Catalog updated. Choose titles to save for offline."
-      : "Catalog updated for this visit. The offline catalog could not be refreshed.";
-  } else {
-    navigate(null);
-    downloadStatus.textContent = cached ? "You’re up to date."
-      : "You’re up to date for this visit. The offline catalog could not be refreshed.";
+  if (changed) {
+    showReleases(snapshot.books, snapshot.browse);
+    if (newest.length) navigate({ updates: newest });
+  } else if (browse?.saved && onlineBook.hidden) {
+    renderResults(true);
   }
+  downloadStatus.textContent = cached ? message : "Catalog checked. Offline updates couldn’t be saved on this device.";
 }
 
 async function checkForUpdates(button) {
@@ -1222,16 +1506,20 @@ byId("cancel-update").addEventListener("click", () => {
   byId("cancel-update").hidden = true;
   status.textContent = "";
   downloadStatus.textContent = "Update cancelled. Saved titles are still available.";
-  byId("check-updates").focus();
+  optionsToggle.focus();
 });
 
-byId("check-updates").addEventListener("click", event => checkForUpdates(event.currentTarget));
+byId("check-updates").addEventListener("click", event => {
+  closeOptions(true);
+  checkForUpdates(event.currentTarget);
+});
 byId("saved-offline").addEventListener("click", async event => {
   const button = event.currentTarget;
+  closeOptions(true);
   button.disabled = true;
   try {
     await loadSavedEditions();
-    navigate({ saved: true }, button);
+    navigate({ saved: true });
   } finally {
     button.disabled = false;
   }
@@ -1247,11 +1535,12 @@ byId("saved-offline").addEventListener("click", async event => {
       gate.hidden = true;
       preview.hidden = false;
       byId("home-title").focus();
+      restoreUpdateNotice(snapshot);
       loadSavedEditions().then(available => {
         offlineAvailable = available;
         byId("saved-offline").hidden = !available;
         if (!available) return;
-        if (browse && !releases.hidden) renderResults(false);
+        if (browse?.saved && !releases.hidden) renderResults(false);
         ensureOfflineShell().catch(() => {});
       });
     }
